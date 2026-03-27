@@ -6,14 +6,14 @@
 /*   By: mmelo <mmelo@student.codam.nl>               +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/03/20 15:22:37 by mmelo         #+#    #+#                 */
-/*   Updated: 2026/03/26 18:49:40 by mmelo         ########   odam.nl         */
+/*   Updated: 2026/03/27 13:00:03 by mmelo         ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdarg.h>
 #include "printers.h"
 
-char	*ft_strchr(const char *s, int c)
+static char	*ft_strchr(const char *s, int c)
 {
 	c = c % 256;
 	while (*s)
@@ -32,17 +32,17 @@ const char	*print(const char *str, int *count)
 	i = -1;
 	while (str[++i])
 	{
+		if (str[i] == '%' && str[i + 1] == '\0')
+		{
+			(*count) = -1;
+			break ;			
+		}
 		if (str[i] == '%' && ft_strchr("cspdiuxX", str[i + 1]))
 			return (&str[i + 1]);
 		if (str[i] == '%' && str[i + 1] == '%')
 			i++;
-		if (str[i] == '%' && str[i + 1] == '\0')
-			(*count) = -1;
-		else
-		{
-			write(1, &str[i], 1);
-			(*count)++;
-		}
+		write(1, &str[i], 1);
+		(*count)++;
 	}
 	return (0);
 }
